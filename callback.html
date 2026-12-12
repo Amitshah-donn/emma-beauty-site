@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinterest authorization</title>
+</head>
+<body style="font-family:sans-serif;padding:20px">
+<h2>Emma Beauty AI: authorization</h2>
+<p id="m">Reading result...</p>
+<script>
+var p = new URLSearchParams(location.search);
+var c = p.get("code");
+var e = p.get("error");
+var m = document.getElementById("m");
+if (c) {
+  m.textContent = "Authorization code received. Copy it for the next step:";
+  var b = document.createElement("pre");
+  b.style.wordBreak = "break-all";
+  b.style.whiteSpace = "pre-wrap";
+  b.textContent = c;
+  document.body.appendChild(b);
+} else if (e) {
+  m.textContent = "Authorization failed: " + e;
+} else {
+  m.textContent = "No authorization code in this address.";
+}
+</script>
+</body>
+</html>
